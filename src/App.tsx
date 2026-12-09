@@ -103,6 +103,10 @@ export default function Home() {
   const [openExperience, setOpenExperience] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  // Collapsed experience panels are only hidden once JavaScript is running, so the
+  // pre-rendered page (and visitors without JavaScript) keeps every panel readable.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 901px)');
@@ -133,8 +137,9 @@ export default function Home() {
   };
 
   return (
-    <main>
-      <section className="hero" id="top">
+    <>
+      <a className="skip-link" href="#intro">Skip to content</a>
+      <header className="hero" id="top">
         <nav
           className="site-nav"
           aria-label="Primary navigation"
@@ -145,7 +150,7 @@ export default function Home() {
             }
           }}
         >
-          <a className="wordmark" href="#top" aria-label="Lisa Mabley, home">LM<span>.</span></a>
+          <a className="wordmark" href="#top" aria-label="LM. Lisa Mabley, back to top">LM<span>.</span></a>
           <div className="nav-links"><a href="#work">Experience</a><a href="#approach">What I bring</a><a href="#background">Background</a><a href="#values">Values</a><a href="#voices">Recommendations</a><a href="#mentoring">Mentoring</a></div>
           <button
             ref={mobileMenuButtonRef}
@@ -157,7 +162,6 @@ export default function Home() {
           >
             Menu <span aria-hidden="true">{mobileMenuOpen ? '−' : '+'}</span>
           </button>
-          <a className="nav-cta" href="mailto:lisamabley@pm.me">Let&apos;s talk <span aria-hidden="true">↗</span></a>
           <div id="mobile-navigation" className={`mobile-nav-panel ${mobileMenuOpen ? 'is-open' : ''}`} hidden={!mobileMenuOpen}>
             <a href="#work" onClick={() => setMobileMenuOpen(false)}>Experience</a>
             <a href="#approach" onClick={() => setMobileMenuOpen(false)}>What I bring</a>
@@ -166,18 +170,20 @@ export default function Home() {
             <a href="#voices" onClick={() => setMobileMenuOpen(false)}>Recommendations</a>
             <a href="#mentoring" onClick={() => setMobileMenuOpen(false)}>Mentoring</a>
           </div>
+          <a className="nav-cta" href="mailto:lisamabley@pm.me">Let&apos;s talk <span aria-hidden="true">↗</span></a>
         </nav>
-        <p className="hero-stack" aria-label="Primary technology stack">TypeScript <span aria-hidden="true">·</span> React <span aria-hidden="true">·</span> Node.js <span aria-hidden="true">·</span> PostgreSQL</p>
+        <p className="hero-stack"><span className="sr-only">Primary stack: </span>TypeScript <span aria-hidden="true">·</span> React <span aria-hidden="true">·</span> Node.js <span aria-hidden="true">·</span> PostgreSQL</p>
 
-        <div className="hero-grid">
-          <div className="hero-kicker"><span className="status-dot" />Minneapolis · Open to meaningful work</div>
+        <div className="hero-grid" id="intro" tabIndex={-1}>
+          <div className="hero-kicker"><span className="status-dot" aria-hidden="true" />Minneapolis · Open to meaningful work</div>
           <h1 className="hero-title">The engineer <em>small teams</em> bet on early.</h1>
           <div className="hero-bottom">
             <p className="hero-intro">I&apos;m <strong>Lisa Mabley</strong>, a full-stack software engineer with a decade of experience—twice the first engineering hire at an early-stage team. I build dependable products for work that matters, leaving behind the architecture and practices that make the next ten hires easier than the first.</p>
           </div>
         </div>
-      </section>
+      </header>
 
+      <main id="main">
       <section className="proof" id="proof" aria-label="Career highlights">
         <article><strong>10</strong><span>years building software</span></article>
         <article><strong>44K+</strong><span>users supported at scale</span></article>
@@ -194,20 +200,20 @@ export default function Home() {
 
         <div className="timeline">
           <article className={`job ${openExperience === 0 ? 'is-open' : ''}`}>
-            <button className="job-summary" id="experience-trigger-0" type="button" aria-expanded={openExperience === 0} aria-controls="experience-panel-0" onClick={() => toggleExperience(0)}><span className="job-year">2025—26</span><span className="job-title">Senior Software Engineer II</span><span className="job-company">Kipsu</span><span className="expand" aria-hidden="true">+</span></button>
-            <div className="job-body" id="experience-panel-0" role="region" aria-labelledby="experience-trigger-0" aria-hidden={openExperience !== 0}><div className="job-body-inner"><p>Advanced a flagship SaaS rebuild with front-end architecture and React/TypeScript implementation. Co-developed a custom OAuth 2.0/OIDC service for tenant-specific claims and legacy integration, while helping raise engineering-wide code review standards.</p><ul><li>TypeScript</li><li>React</li><li>Node.js</li><li>MySQL</li><li>OAuth / OIDC</li><li>AWS</li></ul></div></div>
+            <h3 className="job-heading"><button className="job-summary" id="experience-trigger-0" type="button" aria-expanded={openExperience === 0} aria-controls="experience-panel-0" onClick={() => toggleExperience(0)}><span className="job-year">2025—26</span><span className="job-title">Senior Software Engineer II</span><span className="job-company">Kipsu</span><span className="expand" aria-hidden="true">+</span></button></h3>
+            <div className="job-body" id="experience-panel-0" role="region" aria-labelledby="experience-trigger-0" hidden={hydrated && openExperience !== 0}><div className="job-body-inner"><p>Advanced a flagship SaaS rebuild with front-end architecture and React/TypeScript implementation. Co-developed a custom OAuth 2.0/OIDC service for tenant-specific claims and legacy integration, while helping raise engineering-wide code review standards.</p><ul><li>TypeScript</li><li>React</li><li>Node.js</li><li>MySQL</li><li>OAuth / OIDC</li><li>AWS</li></ul></div></div>
           </article>
           <article className={`job ${openExperience === 1 ? 'is-open' : ''}`}>
-            <button className="job-summary" id="experience-trigger-1" type="button" aria-expanded={openExperience === 1} aria-controls="experience-panel-1" onClick={() => toggleExperience(1)}><span className="job-year">2023—25</span><span className="job-title">Founding Engineer</span><span className="job-company">Joyuus</span><span className="expand" aria-hidden="true">+</span></button>
-            <div className="job-body" id="experience-panel-1" role="region" aria-labelledby="experience-trigger-1" aria-hidden={openExperience !== 1}><div className="job-body-inner"><p>As the sole engineering employee at an NIH-funded digital-health startup addressing postpartum health disparities, turned a no-code prototype into a test-ready MVP in four months. Led architecture, cloud deployments, security, product priorities, analytics, and contractor onboarding for the clinical study.</p><ul><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Prisma</li><li>Auth0 / CASL</li><li>AWS</li></ul></div></div>
+            <h3 className="job-heading"><button className="job-summary" id="experience-trigger-1" type="button" aria-expanded={openExperience === 1} aria-controls="experience-panel-1" onClick={() => toggleExperience(1)}><span className="job-year">2023—25</span><span className="job-title">Founding Engineer</span><span className="job-company">Joyuus</span><span className="expand" aria-hidden="true">+</span></button></h3>
+            <div className="job-body" id="experience-panel-1" role="region" aria-labelledby="experience-trigger-1" hidden={hydrated && openExperience !== 1}><div className="job-body-inner"><p>As the sole engineering employee at an NIH-funded digital-health startup addressing postpartum health disparities, turned a no-code prototype into a test-ready MVP in four months. Led architecture, cloud deployments, security, product priorities, analytics, and contractor onboarding for the clinical study.</p><ul><li>TypeScript</li><li>React</li><li>PostgreSQL</li><li>Prisma</li><li>Auth0 / CASL</li><li>AWS</li></ul></div></div>
           </article>
           <article className={`job ${openExperience === 2 ? 'is-open' : ''}`}>
-            <button className="job-summary" id="experience-trigger-2" type="button" aria-expanded={openExperience === 2} aria-controls="experience-panel-2" onClick={() => toggleExperience(2)}><span className="job-year">2018—23</span><span className="job-title">Senior Full-Stack Developer</span><span className="job-company">Cloudburst</span><span className="expand" aria-hidden="true">+</span></button>
-            <div className="job-body" id="experience-panel-2" role="region" aria-labelledby="experience-trigger-2" aria-hidden={openExperience !== 2}><div className="job-body-inner"><p>Built products across a wide client portfolio at Cloudburst, a public benefit corporation focused on underestimated communities. Scaled a compliance platform from 2,000 to 44,000+ users, created HIPAA-conscious analytics and scheduling tools, and shipped mobile experiences used across senior-living properties nationwide.</p><ul><li>TypeScript</li><li>Angular / React</li><li>Node.js</li><li>PostgreSQL</li><li>Ionic</li><li>GCP / AWS</li></ul></div></div>
+            <h3 className="job-heading"><button className="job-summary" id="experience-trigger-2" type="button" aria-expanded={openExperience === 2} aria-controls="experience-panel-2" onClick={() => toggleExperience(2)}><span className="job-year">2018—23</span><span className="job-title">Senior Full-Stack Developer</span><span className="job-company">Cloudburst</span><span className="expand" aria-hidden="true">+</span></button></h3>
+            <div className="job-body" id="experience-panel-2" role="region" aria-labelledby="experience-trigger-2" hidden={hydrated && openExperience !== 2}><div className="job-body-inner"><p>Built products across a wide client portfolio at Cloudburst, a public benefit corporation focused on underestimated communities. Scaled a compliance platform from 2,000 to 44,000+ users, created HIPAA-conscious analytics and scheduling tools, and shipped mobile experiences used across senior-living properties nationwide.</p><ul><li>TypeScript</li><li>Angular / React</li><li>Node.js</li><li>PostgreSQL</li><li>Ionic</li><li>GCP / AWS</li></ul></div></div>
           </article>
           <article className={`job ${openExperience === 3 ? 'is-open' : ''}`}>
-            <button className="job-summary" id="experience-trigger-3" type="button" aria-expanded={openExperience === 3} aria-controls="experience-panel-3" onClick={() => toggleExperience(3)}><span className="job-year">2016—18</span><span className="job-title">Full-Stack Software Engineer</span><span className="job-company">ITM TwentyFirst</span><span className="expand" aria-hidden="true">+</span></button>
-            <div className="job-body" id="experience-panel-3" role="region" aria-labelledby="experience-trigger-3" aria-hidden={openExperience !== 3}><div className="job-body-inner"><p>Built an Angular self-service application and REST API, optimized high-volume financial queries, and created a Node.js tool that produced realistic development data without exposing HIPAA-protected information.</p><ul><li>Angular</li><li>Node.js</li><li>SQL Server</li><li>T-SQL</li><li>JavaScript</li><li>REST APIs</li></ul></div></div>
+            <h3 className="job-heading"><button className="job-summary" id="experience-trigger-3" type="button" aria-expanded={openExperience === 3} aria-controls="experience-panel-3" onClick={() => toggleExperience(3)}><span className="job-year">2016—18</span><span className="job-title">Full-Stack Software Engineer</span><span className="job-company">ITM TwentyFirst</span><span className="expand" aria-hidden="true">+</span></button></h3>
+            <div className="job-body" id="experience-panel-3" role="region" aria-labelledby="experience-trigger-3" hidden={hydrated && openExperience !== 3}><div className="job-body-inner"><p>Built an Angular self-service application and REST API, optimized high-volume financial queries, and created a Node.js tool that produced realistic development data without exposing HIPAA-protected information.</p><ul><li>Angular</li><li>Node.js</li><li>SQL Server</li><li>T-SQL</li><li>JavaScript</li><li>REST APIs</li></ul></div></div>
           </article>
         </div>
       </section>
@@ -304,7 +310,7 @@ export default function Home() {
 
       <section className="community section-pad" id="mentoring">
         <p className="eyebrow">Mentoring / 06</p>
-        <div className="community-grid"><h2>Teaching and <em>mentorship.</em></h2><div><p>More than 25 years of mentoring across classrooms, hackathons, community programs, and engineering teams.</p><ul><li><span>01</span>Prime Digital Academy teaching assistant</li><li><span>02</span>Hack the Gap competitor → winner → mentor</li><li><span>03</span>Technical mentoring and support for children, teens, and women</li><li><span>04</span>Documentation and onboarding wherever needed</li></ul></div></div>
+        <div className="community-grid"><h2>Teaching and <em>mentorship.</em></h2><div><p>More than 25 years of mentoring across classrooms, hackathons, community programs, and engineering teams.</p><ul><li><span aria-hidden="true">01</span>Prime Digital Academy teaching assistant</li><li><span aria-hidden="true">02</span>Hack the Gap competitor → winner → mentor</li><li><span aria-hidden="true">03</span>Technical mentoring and support for children, teens, and women</li><li><span aria-hidden="true">04</span>Documentation and onboarding wherever needed</li></ul></div></div>
       </section>
 
       <div className="closing-chapter">
@@ -324,19 +330,22 @@ export default function Home() {
             ))}
           </div>
         </section>
+      </div>
+      </main>
 
-        <footer id="contact" aria-labelledby="contact-heading">
+      <footer className="site-footer" id="contact" aria-labelledby="contact-heading">
+        <div className="site-footer-inner">
           <div className="contact-heading">
             <div>
               <h2 id="contact-heading">Let&apos;s make something <em>useful.</em></h2>
               <p className="contact-subhead">Looking for a senior software engineer who joins early and builds what lasts?</p>
             </div>
           </div>
-          <a className="big-contact" href="mailto:lisamabley@pm.me">Start a conversation <span>↗</span></a>
-          <div className="footer-links"><span>Lisa Mabley · Minneapolis, MN</span><div><a href="https://github.com/LisaMabley" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/lisamabley" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="mailto:lisamabley@pm.me">Email ↗</a></div></div>
-        </footer>
-      </div>
-    </main>
+          <a className="big-contact" href="mailto:lisamabley@pm.me">Start a conversation <span aria-hidden="true">↗</span></a>
+          <div className="footer-links"><span>Lisa Mabley · Minneapolis, MN</span><div><a href="https://github.com/LisaMabley" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><a href="https://linkedin.com/in/lisamabley" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><a href="mailto:lisamabley@pm.me">Email <span aria-hidden="true">↗</span></a></div></div>
+        </div>
+      </footer>
+    </>
   );
 }
 
