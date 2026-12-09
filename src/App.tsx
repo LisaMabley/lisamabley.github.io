@@ -393,7 +393,7 @@ export default function Home() {
           <div className="contact-heading">
             <div>
               <h2 id="contact-heading">Let&apos;s make something <em>useful.</em></h2>
-              <p className="contact-subhead">Looking for a senior software engineer who joins early, builds what lasts, and can explain the numbers?</p>
+              <p className="contact-subhead">Looking for someone who joins early, builds what lasts, and can explain the numbers?</p>
             </div>
           </div>
           <a className="big-contact" href="mailto:lisamabley@pm.me">Start a conversation <span aria-hidden="true">↗</span></a>
