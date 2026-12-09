@@ -26,5 +26,3 @@ npm run preview  # serves dist/ locally
 ## Deploy
 
 Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which builds the site and publishes `dist/` to GitHub Pages.
-
-In **Settings → Pages**, set **Source** to **GitHub Actions**.
